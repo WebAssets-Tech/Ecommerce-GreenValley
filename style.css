@@ -1,0 +1,57 @@
+/*
+Theme Name: WebAssets Green Valley (Jhelum)
+Author: Zahid Nazir
+Version: 1.0.0
+Description: Custom WordPress & WooCommerce theme for Green Valley Products (Jhelum Kashmiri Shilajit, Saffron & Honey) developed by WebAssets without page builders.
+Author URI: https://www.webassets.tech
+*/
+
+/* Don't remove the upper comment. It's the metadata of the theme without which the theme won't work */
+/*================================================
+Theme Styles Below
+==================================================*/
+@charset "UTF-8";
+
+/* ==========================================================================
+   Jhelum by Green Valley Products — Brand Logo (Header & Footer)
+   ========================================================================== */
+.jhelum-logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.jhelum-by-label {
+    font-family: "Archivo", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: #CD8973;
+    padding-left: 12px;
+    border-left: 1px solid #e6d7d1;
+    line-height: 1;
+}
+
+@media (max-width: 767px) {
+    .jhelum-by-label {
+        display: none;
+    }
+}
+
+.jhelum-logo-img {
+    height: 46px;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+    display: block;
+}
+
+.jhelum-logo-img-footer {
+    height: 52px;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+}
