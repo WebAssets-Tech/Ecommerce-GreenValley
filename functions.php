@@ -133,6 +133,11 @@ if (class_exists('WooCommerce') && file_exists(get_template_directory() . '/inc/
     require_once get_template_directory() . '/inc/woocommerce-functions.php';
 }
 
+// WebAssets AI Assistant Integration
+if (file_exists(get_template_directory() . '/webassets-ai-assistant/wordpress-integration.php')) {
+    require_once get_template_directory() . '/webassets-ai-assistant/wordpress-integration.php';
+}
+
 // ✅ Add Custom Footer Logo Support Using Customizer API
 function webassets_customize_register($wp_customize)
 {

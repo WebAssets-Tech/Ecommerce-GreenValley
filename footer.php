@@ -187,20 +187,6 @@ $footer_logo_url = function_exists('get_footer_logo') ? get_footer_logo() : fals
     </div>
     <!------------- footer Section end ----------->
     <?php
-    // Floating WhatsApp Button
-    if (get_theme_mod('whatsapp_float_enabled', true)) :
-        $wa_num = preg_replace('/\D+/', '', get_theme_mod('whatsapp_float_number', '919876543210'));
-        $wa_msg = get_theme_mod('whatsapp_float_message', 'Hi Jhelum (Green Valley Products), I want to know more about your Kashmiri Shilajit, Saffron & Honey.');
-        $wa_url = 'https://wa.me/' . $wa_num . '?text=' . rawurlencode($wa_msg);
-    ?>
-    <a href="<?php echo esc_url($wa_url); ?>" class="jhelum-whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-        <svg viewBox="0 0 32 32" width="28" height="28" fill="#ffffff" aria-hidden="true">
-            <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.71 5.42 2.06 7.78L.5 31.5l7.91-2.03A15.44 15.44 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.25c-2.42 0-4.79-.65-6.85-1.88l-.49-.29-4.69 1.2 1.25-4.57-.32-.51A12.71 12.71 0 0 1 3.25 16C3.25 8.96 8.96 3.25 16 3.25S28.75 8.96 28.75 16 23.04 28.75 16 28.75zm7.01-9.52c-.38-.19-2.26-1.12-2.61-1.24-.35-.13-.61-.19-.86.19-.26.38-.99 1.24-1.21 1.5-.22.26-.45.29-.83.1-.38-.19-1.62-.6-3.09-1.9-1.14-1.02-1.91-2.28-2.14-2.66-.22-.38-.02-.59.17-.78.17-.17.38-.45.58-.67.19-.22.26-.38.38-.64.13-.26.06-.48-.03-.67-.1-.19-.86-2.08-1.18-2.85-.31-.75-.63-.65-.86-.66h-.74c-.26 0-.67.1-1.02.48-.35.38-1.34 1.31-1.34 3.2s1.37 3.71 1.56 3.97c.19.26 2.7 4.12 6.54 5.78.91.39 1.63.63 2.18.81.92.29 1.75.25 2.41.15.74-.11 2.26-.92 2.58-1.82.32-.89.32-1.66.22-1.82-.09-.16-.35-.25-.73-.44z"/>
-        </svg>
-    </a>
-    <?php endif; ?>
-
-    <?php
     // Mobile Sticky Add to Cart & Buy Now Bar on Single Product Pages
     if (function_exists('is_product') && is_product()) :
         $sticky_product = wc_get_product(get_the_ID());

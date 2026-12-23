@@ -1897,6 +1897,22 @@ body.admin-bar:has(.jhelum-announcement-bar) .ayur-banner-section {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 28px;
+    align-items: stretch;
+}
+
+.woocommerce-account #customer_login::before,
+.woocommerce-account #customer_login::after {
+    display: none !important;
+    content: none !important;
+}
+
+.woocommerce-account #customer_login .u-column1,
+.woocommerce-account #customer_login .u-column2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    display: flex;
+    flex-direction: column;
 }
 
 .woocommerce-account .woocommerce-form-login,
@@ -1906,6 +1922,14 @@ body.admin-bar:has(.jhelum-announcement-bar) .ayur-banner-section {
     border-radius: 16px;
     padding: 28px;
     margin: 0;
+    flex: 1 1 auto;
+}
+
+.woocommerce-account .woocommerce-form-login__rememberme {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
 }
 
 .woocommerce-account h2 {
