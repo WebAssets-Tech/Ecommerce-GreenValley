@@ -378,6 +378,18 @@ function webassets_homepage_customize_register($wp_customize)
         ]);
     }
 
+    // Enable / Disable Toggle for Our Team Section
+    $wp_customize->add_setting('team_section_enabled', [
+        'default'           => true,
+        'sanitize_callback' => 'rest_sanitize_boolean',
+    ]);
+    $wp_customize->add_control('team_section_enabled', [
+        'label'    => __('Show Our Team Section on Homepage', 'webassets'),
+        'section'  => 'team_section_settings',
+        'type'     => 'checkbox',
+        'priority' => 5,
+    ]);
+
     // =========================================================================
     // 6. Footer Extras (Newsletter, About Text, Copyright)
     // =========================================================================

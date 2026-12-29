@@ -86,41 +86,49 @@ $theme_uri = get_template_directory_uri();
                         ]);
                         if ($cat_query->have_posts()) :
                             while ($cat_query->have_posts()) : $cat_query->the_post();
-                                $cat_link = get_post_meta(get_the_ID(), '_category_link', true);
+                                $cat_link = function_exists('jhelum_get_category_card_url') ? jhelum_get_category_card_url(get_the_ID()) : home_url('/shop/');
                                 $cat_img  = get_the_post_thumbnail_url(get_the_ID(), 'medium');
                         ?>
                                 <div class="swiper-slide">
                                     <div class="ayur-careslide-box">
-                                        <?php if (!empty($cat_link)) : ?><a href="<?php echo esc_url($cat_link); ?>"><?php endif; ?>
-                                        <div class="ayur-careslider-img">
-                                            <img src="<?php echo esc_url($cat_img ? $cat_img : $theme_uri . '/assets/images/care-img1.png'); ?>" alt="<?php the_title_attribute(); ?>">
-                                        </div>
-                                        <h3><?php the_title(); ?></h3>
-                                        <?php if (!empty($cat_link)) : ?></a><?php endif; ?>
+                                        <a href="<?php echo esc_url($cat_link); ?>" class="jhelum-care-link">
+                                            <div class="ayur-careslider-img">
+                                                <img src="<?php echo esc_url($cat_img ? $cat_img : $theme_uri . '/assets/images/care-shilajit.jpg'); ?>" alt="<?php the_title_attribute(); ?>">
+                                            </div>
+                                            <h3><?php the_title(); ?></h3>
+                                        </a>
                                     </div>
                                 </div>
                         <?php
                             endwhile;
                             wp_reset_postdata();
                         else :
+                            $shop_fallback_url = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/');
                             $fallback_cats = [
-                                ['img' => 'care-img1.png', 'title' => 'Jhelum Shilajit'],
-                                ['img' => 'care-img2.png', 'title' => 'Kashmiri Saffron'],
-                                ['img' => 'care-img3.png', 'title' => 'Raw Himalayan Honey'],
-                                ['img' => 'care-img4.png', 'title' => "Men's Vitality"],
-                                ['img' => 'care-img5.png', 'title' => "Women's Wellness"],
-                                ['img' => 'care-img6.png', 'title' => 'Memory &amp; Focus'],
-                                ['img' => 'care-img7.png', 'title' => 'Natural Immunity'],
-                                ['img' => 'care-img8.png', 'title' => 'Stamina &amp; Recovery'],
+                                ['img' => 'care-shilajit.jpg', 'title' => 'Jhelum Shilajit', 'slug' => 'shilajit'],
+                                ['img' => 'care-saffron.jpg', 'title' => 'Kashmiri Saffron', 'slug' => 'saffron'],
+                                ['img' => 'care-honey.jpg', 'title' => 'Raw Himalayan Honey', 'slug' => 'honey'],
+                                ['img' => 'care-dryfruits.jpg', 'title' => 'Kashmiri Dry Fruits', 'slug' => 'dry-fruits'],
+                                ['img' => 'care-shilajit.jpg', 'title' => "Men's Vitality", 'slug' => 'shilajit'],
+                                ['img' => 'care-saffron.jpg', 'title' => "Women's Wellness", 'slug' => 'saffron'],
+                                ['img' => 'care-dryfruits.jpg', 'title' => 'Memory &amp; Focus', 'slug' => 'dry-fruits'],
+                                ['img' => 'care-honey.jpg', 'title' => 'Natural Immunity', 'slug' => 'honey'],
                             ];
                             foreach ($fallback_cats as $fc) :
+                                $fc_term = taxonomy_exists('product_cat') ? get_term_by('slug', $fc['slug'], 'product_cat') : false;
+                                $fc_link = ($fc_term && !is_wp_error($fc_term)) ? get_term_link($fc_term) : $shop_fallback_url;
+                                if (is_wp_error($fc_link)) {
+                                    $fc_link = $shop_fallback_url;
+                                }
                         ?>
                                 <div class="swiper-slide">
                                     <div class="ayur-careslide-box">
-                                        <div class="ayur-careslider-img">
-                                            <img src="<?php echo esc_url($theme_uri . '/assets/images/' . $fc['img']); ?>" alt="<?php echo esc_attr(wp_strip_all_tags($fc['title'])); ?>">
-                                        </div>
-                                        <h3><?php echo wp_kses_post($fc['title']); ?></h3>
+                                        <a href="<?php echo esc_url($fc_link); ?>" class="jhelum-care-link">
+                                            <div class="ayur-careslider-img">
+                                                <img src="<?php echo esc_url($theme_uri . '/assets/images/' . $fc['img']); ?>" alt="<?php echo esc_attr(wp_strip_all_tags($fc['title'])); ?>">
+                                            </div>
+                                            <h3><?php echo wp_kses_post($fc['title']); ?></h3>
+                                        </a>
                                     </div>
                                 </div>
                         <?php endforeach; endif; ?>
@@ -429,7 +437,7 @@ $theme_uri = get_template_directory_uri();
                     <div class="ayur-video-section">
                         <div class="ayur-video-img">
                             <?php $video_thumb = get_theme_mod('why_video_thumb'); ?>
-                            <img src="<?php echo esc_url($video_thumb ? $video_thumb : $theme_uri . '/assets/images/video-bg.png'); ?>" alt="Jhelum Shilajit Video">
+                            <img src="<?php echo esc_url($video_thumb ? $video_thumb : $theme_uri . '/assets/images/jhelum-video-bg.jpg'); ?>" alt="Jhelum Shilajit Video">
                             <a href="javascript:void(0)" class="ayur-video-playicon" id="popup">
                                 <img src="<?php echo esc_url($theme_uri); ?>/assets/images/play-icon.svg" alt="Play Video">
                             </a>
@@ -450,6 +458,94 @@ $theme_uri = get_template_directory_uri();
         </div>
     </div>
     <!------------- Why Section end ----------->
+
+    <!------------- Kashmiri Benefits Section start ----------->
+    <section class="jhelum-benefits-sec">
+        <div class="container">
+            <div class="ayur-heading-wrap">
+                <h5>Why Kashmir's Finest Works</h5>
+                <h3>Real Benefits of Shilajit, Saffron, Honey &amp; Dry Fruits</h3>
+            </div>
+            <div class="jhelum-benefits-grid">
+                <?php
+                $shop_url_ben = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/');
+                $benefits_cards = [
+                    [
+                        'slug'   => 'shilajit',
+                        'badge'  => 'Energy & Stamina',
+                        'title'  => 'Kashmiri Shilajit Resin',
+                        'img'    => 'care-shilajit.jpg',
+                        'points' => [
+                            '60%+ natural Fulvic Acid &amp; 84+ trace minerals',
+                            'Supports daily energy, stamina &amp; workout recovery',
+                            'Lab-tested &amp; purified from high-altitude Himalayan rocks',
+                        ],
+                        'cta'    => 'Shop Shilajit',
+                    ],
+                    [
+                        'slug'   => 'saffron',
+                        'badge'  => 'Mood & Radiance',
+                        'title'  => 'Pampore Kashmiri Saffron',
+                        'img'    => 'care-saffron.jpg',
+                        'points' => [
+                            'Grade-A1 GI-tagged Mongra kesar strands',
+                            'Rich in antioxidants (crocin) for skin glow &amp; mood',
+                            'Ideal for warm milk, kahwa &amp; daily wellness rituals',
+                        ],
+                        'cta'    => 'Shop Saffron',
+                    ],
+                    [
+                        'slug'   => 'honey',
+                        'badge'  => 'Daily Immunity',
+                        'title'  => 'Raw Himalayan Honey',
+                        'img'    => 'care-honey.jpg',
+                        'points' => [
+                            'Unheated, unfiltered single-origin Kashmiri honey',
+                            'Naturally rich in enzymes &amp; soothing antioxidants',
+                            'Supports immunity, digestion &amp; natural energy',
+                        ],
+                        'cta'    => 'Shop Honey',
+                    ],
+                    [
+                        'slug'   => 'dry-fruits',
+                        'badge'  => 'Brain & Heart Health',
+                        'title'  => 'Kashmiri Dry Fruits',
+                        'img'    => 'care-dryfruits.jpg',
+                        'points' => [
+                            'Handpicked Mamra almonds, walnuts &amp; dried figs',
+                            'Packed with healthy Omega-3 fats, protein &amp; fiber',
+                            'Fresh valley harvest with zero added polish or sugar',
+                        ],
+                        'cta'    => 'Shop Dry Fruits',
+                    ],
+                ];
+                foreach ($benefits_cards as $bc) :
+                    $bc_term = taxonomy_exists('product_cat') ? get_term_by('slug', $bc['slug'], 'product_cat') : false;
+                    $bc_link = ($bc_term && !is_wp_error($bc_term)) ? get_term_link($bc_term) : $shop_url_ben;
+                    if (is_wp_error($bc_link)) {
+                        $bc_link = $shop_url_ben;
+                    }
+                ?>
+                    <article class="jhelum-benefit-card">
+                        <div class="jhelum-benefit-media">
+                            <img src="<?php echo esc_url($theme_uri . '/assets/images/' . $bc['img']); ?>" alt="<?php echo esc_attr($bc['title']); ?>">
+                            <span class="jhelum-benefit-badge"><?php echo esc_html($bc['badge']); ?></span>
+                        </div>
+                        <div class="jhelum-benefit-body">
+                            <h4><?php echo esc_html($bc['title']); ?></h4>
+                            <ul class="jhelum-benefit-list">
+                                <?php foreach ($bc['points'] as $pt) : ?>
+                                    <li><?php echo wp_kses_post($pt); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <a href="<?php echo esc_url($bc_link); ?>" class="jhelum-benefit-cta"><?php echo esc_html($bc['cta']); ?></a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+    <!------------- Kashmiri Benefits Section end ----------->
 
     <!------------- Testimonial Section start ----------->
     <div class="ayur-bgcover ayur-testimonial-sec">
@@ -500,7 +596,7 @@ $theme_uri = get_template_directory_uri();
                             $fallback_tests = [
                                 ['name' => 'Rohan Sharma — New Delhi', 'img' => 'test-img1.png', 'text' => 'Genuine Kashmiri Shilajit! Dissolves cleanly in warm water and gave me a noticeable boost in daily stamina and workout recovery within two weeks.'],
                                 ['name' => 'Ananya Deshmukh — Mumbai', 'img' => 'test-img2.png', 'text' => 'Ordered Jhelum Pampore Saffron and Raw Honey. The saffron aroma is unmatched and delivery from Kashmir to Mumbai was super fast.'],
-                                ['name' => 'Vikram Nair — Bengaluru', 'img' => 'test-img3.png', 'text' => 'Best Himalayan Shilajit resin I have tried in India. Packaging is premium and Green Valley Products provides authentic lab-tested quality.'],
+                                ['name' => 'Vikram Nair — Bengaluru', 'img' => 'test-img1.png', 'text' => 'Best Himalayan Shilajit resin I have tried in India. Packaging is premium and Green Valley Products provides authentic lab-tested quality.'],
                             ];
                             foreach ($fallback_tests as $ft) :
                         ?>
@@ -539,6 +635,7 @@ $theme_uri = get_template_directory_uri();
     <!------------- Testimonial Section end ----------->
 
     <!------------- Team Section start ----------->
+    <?php if (get_theme_mod('team_section_enabled', true)) : ?>
     <div class="ayur-bgcover ayur-team-sec">
         <div class="container">
             <div class="row">
@@ -624,6 +721,7 @@ $theme_uri = get_template_directory_uri();
             <img src="<?php echo esc_url($theme_uri); ?>/assets/images/bg-leaf5.png" alt="img" />
         </div>
     </div>
+    <?php endif; ?>
     <!------------- Team Section end ----------->
 
     <!------------- Blog Section start ----------->

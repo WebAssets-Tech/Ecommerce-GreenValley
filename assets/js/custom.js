@@ -247,12 +247,14 @@ Project: Pure Ayurveda HTML
 
     },
     Select2: function () {
-      $('.mySelect').select2({
-        placeholder: 'Select an option',
-        width: '100%',
-        dropdownAutoWidth: true,
-        minimumResultsForSearch: Infinity
-      });
+      if ($.fn.select2 && $('.mySelect').length) {
+        $('.mySelect').select2({
+          placeholder: 'Select an option',
+          width: '100%',
+          dropdownAutoWidth: true,
+          minimumResultsForSearch: Infinity
+        });
+      }
     },
     // Checkout Payment			
     CheckoutPayment: function () {

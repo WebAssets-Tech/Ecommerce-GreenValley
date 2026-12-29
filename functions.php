@@ -64,7 +64,6 @@ function theme_customization()
     // Add Support for Custom Backgrounds
     add_theme_support('custom-background', [
         'default-color' => 'FFF',
-        'default-image' => get_template_directory_uri() . '/assets/images/bg.jpg',
     ]);
 }
 
